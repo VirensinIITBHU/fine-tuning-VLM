@@ -8,6 +8,11 @@ The project investigates whether a lightweight adaptation strategy can make a Vi
 
 The final system uses **`HuggingFaceTB/SmolVLM-500M-Instruct`** and evaluates object hallucination using the **POPE benchmark**, with a particular focus on the adversarial split. The principal mitigation is **Low-Rank Adaptation (LoRA)** applied to the attention `q_proj` and `v_proj` modules.
 
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VirensinIITBHU/fine-tuning-VLM/blob/main/colab_demo.ipynb)
+[![Results page](https://img.shields.io/badge/Results%20page-Hugging%20Face-yellow)](https://huggingface.co/spaces/virennsinggh/vlm-hallucination-lora)
+
+**Try it:** the [Colab demo](https://colab.research.google.com/github/VirensinIITBHU/fine-tuning-VLM/blob/main/colab_demo.ipynb) loads the trained adapter and compares zero-shot and LoRA answers on any image. The [results page](https://huggingface.co/spaces/virennsinggh/vlm-hallucination-lora) summarises the metrics, method and findings.
+
 > **Core result:** LoRA with rank `r = 16` reduces the adversarial False Positive Ratio (FPR) from **0.20 → 0.16**, a **20% relative reduction**, while maintaining **0.81 overall accuracy** and training only **0.4372%** of the model parameters.
 
 ---
@@ -525,13 +530,13 @@ The balanced LoRA configuration showed stable convergence before early stopping.
 
 | Step | Loss | Training State |
 |---:|---:|---|
-| 0 | 7.2730 | Initial forward pass / adapter initialization |
+| 0 | 17.2730 | Initial forward pass / adapter initialization |
 | 20 | 1.2473 | Rapid parameter alignment |
-| 400 | 0.0862 | Stable convergence |
-| 600 | 0.0766 | Reduction of false-confirmation logits |
-| 800 | **0.0026** | Global minimum; best checkpoint saved |
-| 1000 | 0.0048 | Generalization plateau |
-| 1200 | 0.1440 | Patience limit reached; early stopping |
+| 40 | 0.0862 | Stable convergence |
+| 60 | 0.0766 | Reduction of false-confirmation logits |
+| 80 | **0.0026** | Global minimum; best checkpoint saved |
+| 100 | 0.0048 | Generalization plateau |
+| 120 | 0.1440 | Patience limit reached; early stopping |
 
 The best recorded loss was **0.0026**. The best adapter state was restored after early stopping.
 
